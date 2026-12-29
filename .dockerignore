@@ -1,0 +1,10 @@
+.git
+target
+*.war
+*.log
+.classpath
+.project
+.settings
+.vscode
+.idea
+src/main/resources/db.properties

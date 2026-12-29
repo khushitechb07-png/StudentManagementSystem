@@ -9,8 +9,11 @@ import java.util.Properties;
 
 /**
  * Utility class responsible for managing JDBC connections to MySQL.
- * Reads connection settings from src/main/resources/db.properties so you can
- * update credentials in one place without editing Java code.
+ *
+ * Configuration priority:
+ * 1. Environment variables (DB_URL, DB_USERNAME, DB_PASSWORD, DB_DRIVER)
+ *    for cloud deployments (Render, Railway, Docker, etc.)
+ * 2. src/main/resources/db.properties for local Eclipse / Tomcat runs.
  */
 public class DBConnection {
 
@@ -24,6 +27,7 @@ public class DBConnection {
     // Static initializer block runs once when the class is first loaded.
     static {
         loadProperties();
+        loadEnvironmentOverrides();
         try {
             Class.forName(driver);
         } catch (ClassNotFoundException e) {
@@ -49,6 +53,25 @@ public class DBConnection {
             }
         } catch (IOException e) {
             System.err.println("Warning: Could not read " + PROPERTIES_FILE + ", using default settings: " + e.getMessage());
+        }
+    }
+
+    private static void loadEnvironmentOverrides() {
+        String envDriver = System.getenv("DB_DRIVER");
+        if (envDriver != null && !envDriver.trim().isEmpty()) {
+            driver = envDriver.trim();
+        }
+        String envUrl = System.getenv("DB_URL");
+        if (envUrl != null && !envUrl.trim().isEmpty()) {
+            url = envUrl.trim();
+        }
+        String envUser = System.getenv("DB_USERNAME");
+        if (envUser != null && !envUser.trim().isEmpty()) {
+            username = envUser.trim();
+        }
+        String envPass = System.getenv("DB_PASSWORD");
+        if (envPass != null) {
+            password = envPass;
         }
     }
 
