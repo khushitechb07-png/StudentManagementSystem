@@ -1,0 +1,822 @@
+/* ==========================================================================
+   Student Management System (SMS) - Modern Blue & White Theme
+   ========================================================================== */
+
+:root {
+    --sms-primary: #2563eb;
+    --sms-primary-dark: #1d4ed8;
+    --sms-primary-deeper: #1e3a8a;
+    --sms-primary-light: #3b82f6;
+    --sms-primary-soft: #eff6ff;
+    --sms-primary-border: #bfdbfe;
+
+    --sms-bg: #f1f5f9;
+    --sms-surface: #ffffff;
+    --sms-border: #e2e8f0;
+    --sms-text: #0f172a;
+    --sms-text-muted: #64748b;
+
+    --sms-sidebar-width: 264px;
+    --sms-topbar-height: 70px;
+    --sms-radius: 14px;
+    --sms-radius-sm: 10px;
+    --sms-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --sms-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --sms-shadow-lg: 0 12px 32px rgba(30, 58, 138, 0.14);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--sms-bg);
+    color: var(--sms-text);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   App Shell: Sidebar + Main Content
+   ========================================================================== */
+.sms-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sms-sidebar {
+    width: var(--sms-sidebar-width);
+    background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #ffffff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.08);
+}
+
+.sms-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.sms-brand:hover {
+    color: #ffffff;
+}
+
+.sms-brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.sms-brand-text h6 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+}
+
+.sms-brand-text span {
+    display: block;
+    font-size: 0.72rem;
+    color: #bfdbfe;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.sms-nav-section {
+    padding: 18px 14px 8px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sms-nav-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(191, 219, 254, 0.72);
+    padding: 0 12px;
+    margin: 12px 0 6px;
+}
+
+.sms-nav-label:first-child {
+    margin-top: 0;
+}
+
+.sms-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    color: #dbeafe;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+.sms-nav-link i {
+    font-size: 1.15rem;
+    width: 22px;
+    text-align: center;
+}
+
+.sms-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.sms-nav-link.active {
+    background-color: #ffffff;
+    color: var(--sms-primary-dark);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.sms-sidebar-footer {
+    padding: 16px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sms-logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: background-color 0.18s ease;
+}
+
+.sms-logout-btn:hover {
+    background: rgba(239, 68, 68, 0.9);
+    border-color: rgba(239, 68, 68, 0.9);
+    color: #ffffff;
+}
+
+.sms-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1035;
+}
+
+.sms-sidebar-backdrop.show {
+    display: block;
+}
+
+/* Main Area */
+.sms-main {
+    flex: 1;
+    margin-left: var(--sms-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sms-topbar {
+    height: var(--sms-topbar-height);
+    background-color: var(--sms-surface);
+    border-bottom: 1px solid var(--sms-border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sms-topbar-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--sms-text);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+.sms-topbar-subtitle {
+    font-size: 0.78rem;
+    color: var(--sms-text-muted);
+    margin: 0;
+}
+
+.sms-menu-toggle {
+    display: none;
+    background: var(--sms-primary-soft);
+    color: var(--sms-primary-dark);
+    border: 1px solid var(--sms-primary-border);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.sms-admin-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px 6px 6px;
+    background: #f8fafc;
+    border: 1px solid var(--sms-border);
+    border-radius: 999px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--sms-text);
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sms-admin-chip:hover {
+    border-color: var(--sms-primary-border);
+    background: var(--sms-primary-soft);
+    color: var(--sms-text);
+}
+
+.sms-admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sms-primary), var(--sms-primary-deeper));
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.sms-content {
+    padding: 28px;
+    flex: 1;
+}
+
+.sms-footer {
+    padding: 16px 28px;
+    border-top: 1px solid var(--sms-border);
+    background: var(--sms-surface);
+    color: var(--sms-text-muted);
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Cards, Stat Tiles, Quick Actions
+   ========================================================================== */
+.sms-card {
+    background: var(--sms-surface);
+    border: 1px solid var(--sms-border);
+    border-radius: var(--sms-radius);
+    box-shadow: var(--sms-shadow-sm);
+    overflow: hidden;
+}
+
+.sms-card-header {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--sms-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffff;
+}
+
+.sms-card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sms-text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sms-card-body {
+    padding: 22px;
+}
+
+.sms-stat-card {
+    background: var(--sms-surface);
+    border: 1px solid var(--sms-border);
+    border-radius: var(--sms-radius);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--sms-shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    height: 100%;
+}
+
+.sms-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sms-shadow);
+    border-color: var(--sms-primary-border);
+}
+
+.sms-stat-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sms-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.sms-stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--sms-text);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.sms-stat-note {
+    font-size: 0.78rem;
+    color: var(--sms-text-muted);
+    margin-top: 6px;
+}
+
+.sms-stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.55rem;
+    flex-shrink: 0;
+}
+
+.icon-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.icon-indigo {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.icon-cyan {
+    background: #ecfeff;
+    color: #0891b2;
+}
+
+.icon-emerald {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+/* Welcome Banner */
+.sms-hero-banner {
+    background: linear-gradient(125deg, #1e3a8a 0%, #2563eb 65%, #3b82f6 100%);
+    color: #ffffff;
+    border-radius: var(--sms-radius);
+    padding: 26px 28px;
+    box-shadow: var(--sms-shadow-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.sms-hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+}
+
+.sms-hero-banner p {
+    color: #dbeafe;
+}
+
+/* Quick Action Tile */
+.sms-quick-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--sms-border);
+    background: #f8fafc;
+    color: var(--sms-text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: all 0.18s ease;
+}
+
+.sms-quick-btn:hover {
+    background: var(--sms-primary-soft);
+    border-color: var(--sms-primary-border);
+    color: var(--sms-primary-dark);
+    transform: translateY(-1px);
+}
+
+.sms-quick-btn i {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--sms-border);
+    color: var(--sms-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+/* ==========================================================================
+   Tables, Avatars, Badges
+   ========================================================================== */
+.sms-table {
+    margin-bottom: 0;
+}
+
+.sms-table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--sms-border);
+    padding: 13px 16px;
+    white-space: nowrap;
+}
+
+.sms-table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.89rem;
+}
+
+.sms-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sms-table tbody tr:hover {
+    background-color: #f8fbff;
+}
+
+.sms-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--sms-primary-soft);
+    color: var(--sms-primary-dark);
+    border: 1px solid var(--sms-primary-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+}
+
+.sms-avatar-lg {
+    width: 78px;
+    height: 78px;
+    font-size: 1.75rem;
+    border-width: 3px;
+}
+
+.badge-roll {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+.badge-course {
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 600;
+    font-size: 0.76rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.badge-male {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.badge-female {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.badge-other {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
+/* Progress bars for live statistics */
+.sms-progress {
+    height: 9px;
+    border-radius: 999px;
+    background-color: #e2e8f0;
+    overflow: hidden;
+}
+
+.sms-progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    transition: width 0.5s ease;
+}
+
+/* ==========================================================================
+   Buttons & Forms
+   ========================================================================== */
+.btn-primary {
+    background-color: var(--sms-primary);
+    border-color: var(--sms-primary);
+    font-weight: 600;
+    border-radius: var(--sms-radius-sm);
+    padding: 0.55rem 1.15rem;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--sms-primary-dark);
+    border-color: var(--sms-primary-dark);
+}
+
+.btn-outline-primary {
+    color: var(--sms-primary);
+    border-color: var(--sms-primary-border);
+    font-weight: 600;
+    border-radius: var(--sms-radius-sm);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--sms-primary);
+    border-color: var(--sms-primary);
+}
+
+.btn-action {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.92rem;
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.form-control, .form-select {
+    border-radius: var(--sms-radius-sm);
+    border: 1px solid #cbd5e1;
+    padding: 0.58rem 0.88rem;
+    font-size: 0.92rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--sms-primary-light);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.input-group-text {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+    color: #64748b;
+    border-radius: var(--sms-radius-sm);
+}
+
+/* ==========================================================================
+   Student Details Profile
+   ========================================================================== */
+.sms-profile-banner {
+    background: linear-gradient(125deg, #1e3a8a 0%, #2563eb 100%);
+    padding: 30px 28px;
+    color: #ffffff;
+}
+
+.sms-detail-item {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    height: 100%;
+}
+
+.sms-detail-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sms-text-muted);
+    margin-bottom: 4px;
+}
+
+.sms-detail-value {
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--sms-text);
+    word-break: break-word;
+}
+
+/* ==========================================================================
+   Login Page
+   ========================================================================== */
+.sms-login-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 45%, #f8fafc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.sms-login-card {
+    max-width: 960px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(30, 58, 138, 0.16);
+    border: 1px solid rgba(191, 219, 254, 0.7);
+}
+
+.sms-login-visual {
+    background: linear-gradient(155deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%);
+    color: #ffffff;
+    padding: 46px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.sms-login-visual::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    bottom: -90px;
+    right: -80px;
+}
+
+.sms-feature-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #eff6ff;
+    margin-bottom: 12px;
+}
+
+.sms-feature-pill i {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sms-login-form-pane {
+    padding: 48px 42px;
+}
+
+.sms-demo-box {
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #1e3a8a;
+}
+
+/* ==========================================================================
+   Empty States
+   ========================================================================== */
+.sms-empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--sms-text-muted);
+}
+
+.sms-empty-state i {
+    font-size: 2.75rem;
+    color: #93c5fd;
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .sms-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sms-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sms-main {
+        margin-left: 0;
+    }
+
+    .sms-menu-toggle {
+        display: inline-flex;
+    }
+
+    .sms-topbar {
+        padding: 0 16px;
+    }
+
+    .sms-content {
+        padding: 20px 16px;
+    }
+
+    .sms-login-form-pane {
+        padding: 36px 28px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sms-stat-value {
+        font-size: 1.65rem;
+    }
+
+    .sms-hero-banner {
+        padding: 22px 20px;
+    }
+
+    .sms-admin-meta {
+        display: none;
+    }
+}
+
+/* Print Styles for Student Profile */
+@media print {
+    .sms-sidebar, .sms-topbar, .sms-footer, .no-print {
+        display: none !important;
+    }
+
+    .sms-main {
+        margin-left: 0 !important;
+    }
+
+    .sms-content {
+        padding: 0 !important;
+    }
+
+    .sms-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+    }
+}
