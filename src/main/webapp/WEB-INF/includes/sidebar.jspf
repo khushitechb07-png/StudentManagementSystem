@@ -1,0 +1,52 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<aside class="sms-sidebar" id="smsSidebar">
+    <a href="${pageContext.request.contextPath}/dashboard" class="sms-brand">
+        <img src="${pageContext.request.contextPath}/images/logo.svg" alt="SMS Logo" class="sms-brand-logo">
+        <div class="sms-brand-text">
+            <h6>SMS Portal</h6>
+            <span>Student Management</span>
+        </div>
+    </a>
+
+    <nav class="sms-nav-section" aria-label="Sidebar Navigation">
+        <div class="sms-nav-label">Main Menu</div>
+        <a href="${pageContext.request.contextPath}/dashboard"
+           class="sms-nav-link ${activePage eq 'dashboard' ? 'active' : ''}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <div class="sms-nav-label">Students</div>
+        <a href="${pageContext.request.contextPath}/students?action=list"
+           class="sms-nav-link ${activePage eq 'students' ? 'active' : ''}">
+            <i class="bi bi-people-fill"></i>
+            <span>View Students</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/students?action=new"
+           class="sms-nav-link ${activePage eq 'add-student' ? 'active' : ''}">
+            <i class="bi bi-person-plus-fill"></i>
+            <span>Add Student</span>
+        </a>
+
+        <div class="sms-nav-label">Academics</div>
+        <a href="${pageContext.request.contextPath}/courses?action=list"
+           class="sms-nav-link ${activePage eq 'courses' ? 'active' : ''}">
+            <i class="bi bi-journal-bookmark-fill"></i>
+            <span>Manage Courses</span>
+        </a>
+        <a href="${pageContext.request.contextPath}/courses?action=new"
+           class="sms-nav-link ${activePage eq 'add-course' ? 'active' : ''}">
+            <i class="bi bi-plus-square-fill"></i>
+            <span>Add Course</span>
+        </a>
+    </nav>
+
+    <div class="sms-sidebar-footer">
+        <a href="${pageContext.request.contextPath}/logout" class="sms-logout-btn">
+            <i class="bi bi-box-arrow-left"></i>
+            <span>Sign Out</span>
+        </a>
+    </div>
+</aside>
+<div class="sms-sidebar-backdrop" id="sidebarBackdrop"></div>

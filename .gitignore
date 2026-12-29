@@ -1,0 +1,23 @@
+# IMPORTANT: Never commit your real MySQL password!
+src/main/resources/db.properties
+
+# Maven / build outputs
+target/
+*.war
+*.jar
+*.class
+
+# Eclipse / IDE metadata
+.classpath
+.project
+.settings/
+.factorypath
+.idea/
+*.iml
+.vscode/
+bin/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

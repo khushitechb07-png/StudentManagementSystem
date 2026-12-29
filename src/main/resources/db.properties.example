@@ -1,0 +1,6 @@
+# Database Configuration Template for Student Management System (SMS)
+# Copy this file to db.properties and replace YOUR_MYSQL_PASSWORD with your local MySQL password.
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/studentdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD
